@@ -1,0 +1,9 @@
+# Changelog
+
+## 0.1.0
+
+- Added CSP policy parser and canonical output.
+- Added directive lookup and effective source fallback.
+- Added structured audit findings for common CSP risks.
+- Added policy diff for added, removed, and changed directives.
+- Added MoonBit tests, runnable example, README, design notes, research notes, and CI.
