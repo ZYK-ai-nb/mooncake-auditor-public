@@ -1,0 +1,70 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "ZYK-ai-nb/cspkit"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn diff_policy(Policy, Policy) -> PolicyDiff
+
+pub fn parse_policy(StringView) -> Result[Policy, ParseError]
+
+// Errors
+
+// Types and methods
+pub(all) struct Directive {
+  name : String
+  values : Array[String]
+  order : Int
+} derive(Eq, @debug.Debug)
+pub fn Directive::contains(Self, StringView) -> Bool
+pub fn Directive::to_header(Self) -> String
+
+pub(all) struct DirectiveChange {
+  name : String
+  before : Array[String]
+  after : Array[String]
+} derive(Eq, @debug.Debug)
+
+pub(all) struct Finding {
+  code : String
+  severity : Severity
+  directive : String?
+  message : String
+} derive(Eq, @debug.Debug)
+pub fn Finding::is_blocking(Self) -> Bool
+
+pub(all) enum ParseError {
+  EmptyPolicy
+  EmptyDirective
+  InvalidDirectiveName(name~ : String)
+  InvalidDirectiveValue(value~ : String)
+} derive(Eq, @debug.Debug)
+
+pub(all) struct Policy {
+  directives : Array[Directive]
+} derive(Eq, @debug.Debug)
+pub fn Policy::audit(Self) -> Array[Finding]
+pub fn Policy::blocking_findings(Self) -> Array[Finding]
+pub fn Policy::contains(Self, StringView) -> Bool
+pub fn Policy::directive(Self, StringView) -> Directive?
+pub fn Policy::directives_named(Self, StringView) -> Array[Directive]
+pub fn Policy::effective_sources(Self, StringView) -> Array[String]?
+pub fn Policy::to_header(Self) -> String
+
+pub(all) struct PolicyDiff {
+  added : Array[Directive]
+  removed : Array[Directive]
+  changed : Array[DirectiveChange]
+} derive(Eq, @debug.Debug)
+
+pub(all) enum Severity {
+  Info
+  Warning
+  High
+} derive(Eq, @debug.Debug)
+
+// Type aliases
+
+// Traits
