@@ -1,0 +1,36 @@
+# CSPKit 项目申报书
+
+## 基本信息
+
+- 项目名称：CSPKit：MoonBit 原生 Content-Security-Policy 解析、审计与差异分析工具库
+- 参赛者：ZYK-ai-nb
+- 联系方式：ZYK-ai-nb
+- GitHub 仓库链接：https://github.com/ZYK-ai-nb/mooncake-auditor-public.git
+- 项目方向：MoonBit 原生开源库 / Web 安全策略解析与开发工具
+- 是否为移植项目：否，原创 MoonBit 开源项目
+- 开源许可证：Apache-2.0
+
+## 项目简介
+
+CSPKit 是一个使用 MoonBit 实现的 Content-Security-Policy 策略解析、风险审计与差异分析工具库。项目面向 MoonBit WebAssembly 应用、静态站点生成器、API 网关和安全检查工具，解决 CSP 策略字符串难以结构化解析、难以自动化审计和难以比较变更的问题。通过该项目，开发者可以在发布前发现 `unsafe-inline`、`unsafe-eval`、通配符、明文 HTTP 源、缺失 `default-src`、重复指令等常见安全隐患。
+
+## 项目方向与适用场景
+
+本项目属于 MoonBit 原生基础库与 Web 安全开发工具，适合库作者、WebAssembly 应用开发者、静态站点工具开发者、安全检查 CLI、API mock 工具和教学项目使用。项目不绑定外部 JS 库，不依赖复杂外部环境，评审可以直接通过 MoonBit 工具链构建、测试并运行示例。
+
+## 拟实现的核心功能
+
+- 解析 CSP 策略字符串，输出结构化 `Policy` 和 `Directive`；
+- 支持指令查询、重复指令识别和 fetch directive 的 `default-src` fallback；
+- 审计通配符、明文 HTTP、`data:`、`unsafe-inline`、`unsafe-eval` 等风险；
+- 检查缺失 `default-src`、`object-src`、`base-uri`、`frame-ancestors` 等加固项；
+- 比较两份 CSP 策略的新增、删除和变更指令；
+- 提供可运行示例、测试、README、CI 和 Mooncakes 发布配置。
+
+## 项目现有基础与本次计划
+
+当前已完成 MoonBit 工程、核心库、黑盒测试、白盒测试、可运行示例、README、设计说明、调研记录、验收清单、GitHub Actions CI 和 Mooncakes 所需 `moon.mod` 元数据。本次计划是在 GitHub 公开仓库和 Mooncakes 发布后形成 `0.1.0` 版本，并将项目作为可复用的 MoonBit Web 安全策略分析基础库持续维护。
+
+## 原创或参考说明
+
+本项目为原创 MoonBit 实现，不移植第三方源码，不包含来源不明素材或私有代码。测试数据均为项目内自制 CSP 字符串。项目采用 Apache-2.0 许可证，第三方合规说明见 `THIRD_PARTY.md`。
