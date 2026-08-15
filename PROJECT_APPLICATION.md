@@ -34,3 +34,15 @@ CSPKit 是一个使用 MoonBit 实现的 Content-Security-Policy 策略解析、
 ## 原创或参考说明
 
 本项目为原创 MoonBit 实现，不移植第三方源码，不包含来源不明素材或私有代码。测试数据均为项目内自制 CSP 字符串。项目采用 Apache-2.0 许可证，第三方合规说明见 `THIRD_PARTY.md`。
+
+## 验收支撑材料
+
+- README：说明项目用途、主要功能、使用方法、运行命令和 Mooncakes 发布流程；
+- 可运行示例：`cmd/main`，可通过 `moon run cmd/main` 执行；
+- 测试记录：`docs/testing-record.md`；
+- 设计说明：`docs/design.md`；
+- 调研记录：`docs/research.md`；
+- 开发记录：`docs/development-record.md`；
+- 发布记录：`docs/release.md`；
+- CI 配置：`.github/workflows/ci.yml`；
+- 第三方和许可证说明：`LICENSE`、`THIRD_PARTY.md`。

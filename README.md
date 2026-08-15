@@ -107,12 +107,28 @@ moon login
 moon publish --dry-run
 ```
 
+## 验收材料索引
+
+- [项目申报书](PROJECT_APPLICATION.md)
+- [验收清单](docs/acceptance.md)
+- [测试记录](docs/testing-record.md)
+- [开发记录](docs/development-record.md)
+- [设计说明](docs/design.md)
+- [选题调研](docs/research.md)
+- [发布记录](docs/release.md)
+- [更新日志](CHANGELOG.md)
+- [第三方说明](THIRD_PARTY.md)
+
 ## Mooncakes
 
 - 包名：`ZYK-ai-nb/cspkit`
 - 当前版本：`0.1.0`
 - 仓库地址：`https://github.com/ZYK-ai-nb/mooncake-auditor-public.git`
 - 发布流程：`moon login` 后执行 `moon publish --dry-run`，确认通过后执行 `moon publish`。
+
+## 维护边界
+
+CSPKit 的长期边界是 CSP 策略文本解析、审计、fallback 计算和策略 diff。项目不会扩展成通用 HTTP 框架、浏览器执行引擎或网络扫描器，以保持包体小、测试明确、后续维护成本可控。
 
 ## 开源许可证与第三方说明
 

@@ -7,3 +7,4 @@
 - Added structured audit findings for common CSP risks.
 - Added policy diff for added, removed, and changed directives.
 - Added MoonBit tests, runnable example, README, design notes, research notes, and CI.
+- Added testing record, development record, release checklist, and GitHub issue/PR templates.
