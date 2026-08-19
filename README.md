@@ -129,6 +129,7 @@ moon publish --dry-run
 - [项目申报书](PROJECT_APPLICATION.md)
 - [验收清单](docs/acceptance.md)
 - [测试记录](docs/testing-record.md)
+- [本地验收自查报告](docs/local-self-review-2026-08-20.md)
 - [开发记录](docs/development-record.md)
 - [设计说明](docs/design.md)
 - [选题调研](docs/research.md)
