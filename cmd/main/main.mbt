@@ -13,4 +13,6 @@ fn main {
   println("added=\{diff.added.length()}")
   println("changed=\{diff.changed.length()}")
   println("header=" + hardened.to_header())
+  println(hardened.score().summary())
+  println(@cspkit.template_catalog_summary())
 }

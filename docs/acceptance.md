@@ -2,9 +2,16 @@
 
 - MoonBit is the primary implementation language.
 - Core library is in `cspkit.mbt`.
+- Source expression classification is in `cspkit_source.mbt`.
+- Directive catalog is in `cspkit_catalog.mbt`.
+- Score and recommendation model is in `cspkit_score.mbt`.
+- Report generation is in `cspkit_report.mbt`.
+- Policy templates are in `cspkit_templates.mbt`.
+- Audit rule catalog is in `cspkit_rules.mbt`.
 - Runnable example is in `cmd/main`.
 - Blackbox tests are in `cspkit_test.mbt`.
 - Whitebox tests are in `cspkit_wbtest.mbt`.
+- Feature tests are in `cspkit_feature_test.mbt`.
 - README explains purpose, usage, supported scope, unsupported scope, tests, Mooncakes package name, and license.
 - Research notes document Mooncakes keyword checks and differentiation.
 - Testing record documents local check, build, test, and example output.
@@ -13,6 +20,7 @@
 - GitHub Actions CI runs check, build, test, and example smoke test.
 - `moon.mod` contains Mooncakes metadata.
 - Third-party notice confirms no vendored source code or source-unknown assets.
+- Effective non-comment MoonBit source scale is above 4k lines: 4020 non-comment MoonBit lines and 4359 non-empty MoonBit lines.
 
 Final local verification commands:
 

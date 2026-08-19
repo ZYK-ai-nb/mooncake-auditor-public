@@ -12,7 +12,7 @@
 
 ## 项目简介
 
-CSPKit 是一个使用 MoonBit 实现的 Content-Security-Policy 策略解析、风险审计与差异分析工具库。项目面向 MoonBit WebAssembly 应用、静态站点生成器、API 网关和安全检查工具，解决 CSP 策略字符串难以结构化解析、难以自动化审计和难以比较变更的问题。通过该项目，开发者可以在发布前发现 `unsafe-inline`、`unsafe-eval`、通配符、明文 HTTP 源、缺失 `default-src`、重复指令等常见安全隐患。
+CSPKit 是一个使用 MoonBit 实现的 Content-Security-Policy 策略解析、风险审计、评分、报告与差异分析工具库。项目面向 MoonBit WebAssembly 应用、静态站点生成器、API 网关和安全检查工具，解决 CSP 策略字符串难以结构化解析、难以自动化审计、难以比较变更和难以形成机器可读报告的问题。通过该项目，开发者可以在发布前发现 `unsafe-inline`、`unsafe-eval`、通配符、明文 HTTP 源、缺失 `default-src`、重复指令等常见安全隐患，并获得策略评分、加固建议和可复用模板。
 
 ## 项目方向与适用场景
 
@@ -25,11 +25,14 @@ CSPKit 是一个使用 MoonBit 实现的 Content-Security-Policy 策略解析、
 - 审计通配符、明文 HTTP、`data:`、`unsafe-inline`、`unsafe-eval` 等风险；
 - 检查缺失 `default-src`、`object-src`、`base-uri`、`frame-ancestors` 等加固项；
 - 比较两份 CSP 策略的新增、删除和变更指令；
+- 分类 source expression，识别 keyword、nonce、hash、scheme、host、wildcard、`data:`、`blob:` 等来源；
+- 提供 CSP 指令目录、规则目录、策略评分、多格式审计报告和加固建议；
+- 提供 20 个以上覆盖静态站点、SPA、WASM、管理后台、支付页、上传页等场景的策略模板；
 - 提供可运行示例、测试、README、CI 和 Mooncakes 发布配置。
 
 ## 项目现有基础与本次计划
 
-当前已完成 MoonBit 工程、核心库、黑盒测试、白盒测试、可运行示例、README、设计说明、调研记录、验收清单、GitHub Actions CI 和 Mooncakes 所需 `moon.mod` 元数据。本次计划是在 GitHub 公开仓库和 Mooncakes 发布后形成 `0.1.0` 版本，并将项目作为可复用的 MoonBit Web 安全策略分析基础库持续维护。
+当前已完成 MoonBit 工程、核心库、黑盒测试、白盒测试、功能测试、可运行示例、README、设计说明、调研记录、验收清单、GitHub Actions CI 和 Mooncakes 所需 `moon.mod` 元数据。项目 MoonBit 源码非注释代码已超过 4k 行，测试覆盖解析、审计、评分、报告、模板、规则目录和 diff。本次计划是在 GitHub 公开仓库和 Mooncakes 发布后形成 `0.1.0` 版本，并将项目作为可复用的 MoonBit Web 安全策略分析基础库持续维护。
 
 ## 原创或参考说明
 

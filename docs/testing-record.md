@@ -1,6 +1,6 @@
 # CSPKit 测试记录
 
-## 2026-08-16 本地验收测试
+## 2026-08-20 本地验收测试
 
 测试环境：
 
@@ -21,9 +21,13 @@ moon run cmd/main
 结果：
 
 - `moon check`：通过
+- `moon check --deny-warn`：通过
 - `moon build`：通过
-- `moon test`：12 个测试全部通过
+- `moon test`：37 个测试全部通过
+- `moon test --deny-warn`：37 个测试全部通过
 - `moon run cmd/main`：示例正常运行
+- MoonBit 非空源码：4359 行
+- MoonBit 非注释代码：4020 行
 
 示例输出：
 
@@ -33,6 +37,8 @@ blocking=1
 added=2
 changed=1
 header=default-src 'self'; script-src 'self' 'nonce-demo'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'
+score=100 grade=A penalty=0 bonus=13
+templates=23 valid=23 clean=21 risky=2
 ```
 
 ## 覆盖范围
@@ -44,6 +50,13 @@ header=default-src 'self'; script-src 'self' 'nonce-demo'; object-src 'none'; ba
 - `default-src` fallback 计算
 - 常见风险审计
 - 高风险 Finding 筛选
+- source expression 分类
+- CSP 指令目录
+- 审计规则目录
+- 策略评分
+- 加固建议
+- 文本、Markdown、JSON 风格报告
+- 内置策略模板
 - 策略 diff
 - header 规范化输出
 

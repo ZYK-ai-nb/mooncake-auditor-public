@@ -13,6 +13,13 @@
 - CSP audit
 - effective source fallback
 - policy diff
+- source expression classification
+- directive catalog
+- audit rule catalog
+- policy scoring
+- hardening recommendations
+- text, Markdown, and JSON-style reports
+- built-in policy templates
 - 可运行示例
 - 单元测试
 - GitHub Actions CI
@@ -21,13 +28,16 @@
 - 调研记录
 - 验收清单
 - 测试记录
+- 非注释 MoonBit 源码 4020 行
 
 发布前检查命令：
 
 ```bash
 moon check
+moon check --deny-warn
 moon build
 moon test
+moon test --deny-warn
 moon run cmd/main
 moon publish --dry-run
 ```

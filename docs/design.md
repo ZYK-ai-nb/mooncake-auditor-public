@@ -10,6 +10,12 @@ CSPKit handles Content-Security-Policy text only. It does not make network reque
 - `Policy` stores directives in source order.
 - `Finding` stores a code, severity, optional directive name, and message.
 - `PolicyDiff` records added, removed, and changed directives.
+- `SourceExpression` stores classification details for each source token.
+- `DirectiveSpec` stores known CSP directive metadata.
+- `PolicyScore` stores grade, penalty, bonus, finding counts, directive coverage, and source counts.
+- `HardeningRecommendation` stores machine-readable remediation guidance.
+- `PolicyTemplate` stores reusable CSP templates for common deployment scenarios.
+- `AuditRuleSpec` stores static audit rule metadata.
 
 All parsing functions return `Result` instead of aborting.
 
@@ -31,6 +37,16 @@ The first version focuses on high-signal checks:
 - plain HTTP sources;
 - mixed `'none'` with other source expressions;
 - nonce/hash source expressions as informational findings.
+
+## Scoring and Reports
+
+The score model combines audit findings, directive coverage, source expression risk, and hardening bonuses. It is intentionally explainable: each score includes the raw score, final clamped score, grade, penalty, bonus, severity counts, directive coverage, and source counts.
+
+Reports can be generated as plain text, Markdown, or JSON-style strings so the library can be used in examples, CI logs, documentation generation, or later CLI wrappers.
+
+## Templates and Rule Catalog
+
+CSPKit includes reusable templates for static sites, single page applications, WebAssembly apps, admin panels, upload portals, payment pages, sandboxed previews, offline docs, and development-only policies. The audit rule catalog maps known finding codes to category, trigger, remediation, and rationale.
 
 ## Diff Rules
 

@@ -68,6 +68,8 @@ blocking=1
 added=2
 changed=1
 header=default-src 'self'; script-src 'self' 'nonce-demo'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'
+score=100 grade=A penalty=0 bonus=13
+templates=23 valid=23 clean=21 risky=2
 ```
 
 ## 核心功能
@@ -79,14 +81,29 @@ header=default-src 'self'; script-src 'self' 'nonce-demo'; object-src 'none'; ba
 - `Policy::blocking_findings`：筛选高风险问题。
 - `diff_policy`：比较两个策略的新增、删除和变更指令。
 - `Policy::to_header`：输出规范化策略字符串。
+- `classify_source_expression`：识别 source expression 的类型、信任等级、scheme、host、port 和 path。
+- `directive_spec` / `known_directive_specs`：提供 CSP 指令目录、分类和 fallback 元数据。
+- `Policy::score`：输出策略评分、等级、扣分项和加分项。
+- `Policy::hardening_recommendations`：生成可机器读取的加固建议。
+- `Policy::audit_text_report` / `audit_markdown_report` / `audit_json_report`：生成多格式审计报告。
+- `all_policy_templates`：提供静态站点、SPA、WASM、管理后台、支付页、上传页等策略模板。
+- `audit_rule_catalog_report`：提供审计规则目录和修复说明。
 
 ## 支持范围
 
 - CSP 指令按分号拆分，指令名 ASCII 小写规范化。
 - source expression 按 ASCII 空白拆分，保留原始大小写。
+- 识别 `'self'`、`'none'`、nonce、hash、scheme、host、wildcard、`data:`、`blob:` 等 source expression。
 - 检查重复指令、缺失基线指令、通配符、HTTP 明文源、`data:` 风险源、`'unsafe-inline'`、`'unsafe-eval'`、`'none'` 混用。
 - 对 fetch directives 提供 `default-src` fallback。
 - 比较两份策略的 added、removed、changed。
+- 按 Finding、source、directive coverage 计算策略分数。
+- 输出文本、Markdown 和 JSON 风格报告。
+- 提供 20 个以上可解析策略模板和规则目录。
+
+## 工程规模
+
+当前 MoonBit 源码非空行数为 4359 行，其中去掉 `///` 和 `//` 注释后的非注释代码为 4020 行。核心代码覆盖解析、审计、source 分类、指令目录、评分、报告、模板和规则目录，不使用空函数或无意义代码堆叠。
 
 ## 暂不支持范围
 

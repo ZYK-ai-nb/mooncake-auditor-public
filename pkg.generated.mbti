@@ -6,26 +6,237 @@ import {
 }
 
 // Values
+pub fn admin_panel_template() -> PolicyTemplate
+
+pub fn all_policy_templates() -> Array[PolicyTemplate]
+
+pub fn analytics_limited_template() -> PolicyTemplate
+
+pub fn api_console_template() -> PolicyTemplate
+
+pub fn audit_rule_catalog_report() -> String
+
+pub fn audit_rule_catalog_summary() -> String
+
+pub fn audit_rule_spec_by_code(StringView) -> AuditRuleSpec?
+
+pub fn audit_rules_by_category(AuditRuleCategory) -> Array[AuditRuleSpec]
+
+pub fn audit_rules_by_severity(Severity) -> Array[AuditRuleSpec]
+
+pub fn baseline_audit_rule_specs() -> Array[AuditRuleSpec]
+
+pub fn classify_source_expression(StringView) -> SourceExpression
+
+pub fn compare_policy_templates(StringView, StringView) -> PolicyDiff?
+
+pub fn deprecated_directive_names() -> Array[String]
+
 pub fn diff_policy(Policy, Policy) -> PolicyDiff
 
+pub fn directive_category(StringView) -> DirectiveCategory
+
+pub fn directive_fallback_parent(StringView) -> String?
+
+pub fn directive_spec(StringView) -> DirectiveSpec?
+
+pub fn document_directive_names() -> Array[String]
+
+pub fn embedded_widget_template() -> PolicyTemplate
+
+pub fn extended_audit_rule_specs() -> Array[AuditRuleSpec]
+
+pub fn fetch_directive_names() -> Array[String]
+
+pub fn hardening_directive_names() -> Array[String]
+
+pub fn is_known_directive_name(StringView) -> Bool
+
+pub fn known_directive_catalog_report() -> String
+
+pub fn known_directive_names() -> Array[String]
+
+pub fn known_directive_specs() -> Array[DirectiveSpec]
+
+pub fn known_directives_by_category(DirectiveCategory) -> Array[DirectiveSpec]
+
+pub fn legacy_audit_rule_specs() -> Array[AuditRuleSpec]
+
+pub fn legacy_cdn_template() -> PolicyTemplate
+
+pub fn local_dev_template() -> PolicyTemplate
+
+pub fn locked_down_document_template() -> PolicyTemplate
+
+pub fn locked_iframe_template() -> PolicyTemplate
+
+pub fn markdown_preview_template() -> PolicyTemplate
+
+pub fn media_library_template() -> PolicyTemplate
+
+pub fn navigation_directive_names() -> Array[String]
+
+pub fn no_script_report_template() -> PolicyTemplate
+
+pub fn nonce_spa_template() -> PolicyTemplate
+
+pub fn offline_docs_template() -> PolicyTemplate
+
 pub fn parse_policy(StringView) -> Result[Policy, ParseError]
+
+pub fn payment_checkout_template() -> PolicyTemplate
+
+pub fn policy_template_by_name(StringView) -> PolicyTemplate?
+
+pub fn policy_template_names() -> Array[String]
+
+pub fn production_spa_template() -> PolicyTemplate
+
+pub fn recommendation_weight_total(Array[HardeningRecommendation]) -> Int
+
+pub fn recommendations_by_priority(Array[HardeningRecommendation], RecommendationPriority) -> Array[HardeningRecommendation]
+
+pub fn report_only_migration_template() -> PolicyTemplate
+
+pub fn reporting_audit_rule_specs() -> Array[AuditRuleSpec]
+
+pub fn reporting_directive_names() -> Array[String]
+
+pub fn riskiest_policy_template() -> PolicyTemplate?
+
+pub fn safest_policy_template() -> PolicyTemplate?
+
+pub fn script_audit_rule_specs() -> Array[AuditRuleSpec]
+
+pub fn service_worker_template() -> PolicyTemplate
+
+pub fn source_audit_rule_specs() -> Array[AuditRuleSpec]
+
+pub fn source_scheme_tail(StringView) -> String
+
+pub fn strict_api_docs_template() -> PolicyTemplate
+
+pub fn strict_static_site_template() -> PolicyTemplate
+
+pub fn template_audit_reports() -> String
+
+pub fn template_catalog_summary() -> String
+
+pub fn template_scoreboard() -> String
+
+pub fn templates_with_high_findings() -> Array[PolicyTemplate]
+
+pub fn templates_without_high_findings() -> Array[PolicyTemplate]
+
+pub fn transport_audit_rule_specs() -> Array[AuditRuleSpec]
+
+pub fn trusted_types_app_template() -> PolicyTemplate
+
+pub fn trusted_types_audit_rule_specs() -> Array[AuditRuleSpec]
+
+pub fn upload_portal_template() -> PolicyTemplate
+
+pub fn valid_policy_templates() -> Array[PolicyTemplate]
+
+pub fn wasm_app_template() -> PolicyTemplate
+
+pub fn worker_compute_template() -> PolicyTemplate
 
 // Errors
 
 // Types and methods
+pub(all) enum AuditRuleCategory {
+  RuleBaseline
+  RuleScript
+  RuleTransport
+  RuleEmbedding
+  RuleLegacy
+  RuleReporting
+  RuleSourceSyntax
+  RuleMaintenance
+  RuleTrustedTypes
+  RuleWorker
+  RuleMedia
+  RuleNavigation
+} derive(Eq, @debug.Debug)
+pub fn AuditRuleCategory::name(Self) -> String
+
+pub(all) struct AuditRuleSpec {
+  code : String
+  category : AuditRuleCategory
+  severity : Severity
+  directive : String?
+  trigger : String
+  remediation : String
+  rationale : String
+} derive(Eq, @debug.Debug)
+pub fn AuditRuleSpec::summary(Self) -> String
+
 pub(all) struct Directive {
   name : String
   values : Array[String]
   order : Int
 } derive(Eq, @debug.Debug)
 pub fn Directive::contains(Self, StringView) -> Bool
+pub fn Directive::cryptographic_sources(Self) -> Array[SourceExpression]
+pub fn Directive::dangerous_sources(Self) -> Array[SourceExpression]
+pub fn Directive::has_cryptographic_source(Self) -> Bool
+pub fn Directive::has_dangerous_source(Self) -> Bool
+pub fn Directive::has_network_source(Self) -> Bool
+pub fn Directive::has_source_kind(Self, SourceExpressionKind) -> Bool
+pub fn Directive::json_line(Self) -> String
+pub fn Directive::network_sources(Self) -> Array[SourceExpression]
+pub fn Directive::source_expressions(Self) -> Array[SourceExpression]
+pub fn Directive::source_summary(Self) -> String
 pub fn Directive::to_header(Self) -> String
+
+pub(all) enum DirectiveCategory {
+  DirectiveFetch
+  DirectiveDocument
+  DirectiveNavigation
+  DirectiveReporting
+  DirectiveSandbox
+  DirectiveTrustedTypes
+  DirectiveUpgrade
+  DirectiveDeprecated
+  DirectiveExperimental
+  DirectiveOther
+} derive(Eq, @debug.Debug)
+pub fn DirectiveCategory::is_security_core(Self) -> Bool
+pub fn DirectiveCategory::name(Self) -> String
 
 pub(all) struct DirectiveChange {
   name : String
   before : Array[String]
   after : Array[String]
 } derive(Eq, @debug.Debug)
+pub fn DirectiveChange::text_line(Self) -> String
+
+pub(all) struct DirectiveCoverage {
+  required : Int
+  present : Int
+  missing : Array[String]
+  optional_present : Int
+  unknown : Int
+  deprecated : Int
+  experimental : Int
+} derive(Eq, @debug.Debug)
+pub fn DirectiveCoverage::is_complete(Self) -> Bool
+pub fn DirectiveCoverage::summary(Self) -> String
+
+pub(all) struct DirectiveSpec {
+  name : String
+  category : DirectiveCategory
+  fallback : String?
+  repeatable : Bool
+  level : String
+  description : String
+} derive(Eq, @debug.Debug)
+pub fn DirectiveSpec::has_fallback(Self) -> Bool
+pub fn DirectiveSpec::is_deprecated(Self) -> Bool
+pub fn DirectiveSpec::is_experimental(Self) -> Bool
+pub fn DirectiveSpec::is_fetch(Self) -> Bool
+pub fn DirectiveSpec::summary(Self) -> String
 
 pub(all) struct Finding {
   code : String
@@ -33,7 +244,26 @@ pub(all) struct Finding {
   directive : String?
   message : String
 } derive(Eq, @debug.Debug)
+pub fn Finding::directive_label(Self) -> String
 pub fn Finding::is_blocking(Self) -> Bool
+pub fn Finding::json_line(Self) -> String
+pub fn Finding::markdown_line(Self) -> String
+pub fn Finding::rationale(Self) -> String
+pub fn Finding::remediation(Self) -> String
+pub fn Finding::rule_spec(Self) -> AuditRuleSpec?
+pub fn Finding::text_line(Self) -> String
+
+pub(all) struct HardeningRecommendation {
+  code : String
+  priority : RecommendationPriority
+  directive : String?
+  summary : String
+  detail : String
+} derive(Eq, @debug.Debug)
+pub fn HardeningRecommendation::detail_line(Self) -> String
+pub fn HardeningRecommendation::json_line(Self) -> String
+pub fn HardeningRecommendation::markdown_line(Self) -> String
+pub fn HardeningRecommendation::summary_line(Self) -> String
 
 pub(all) enum ParseError {
   EmptyPolicy
@@ -45,25 +275,210 @@ pub(all) enum ParseError {
 pub(all) struct Policy {
   directives : Array[Directive]
 } derive(Eq, @debug.Debug)
+pub fn Policy::all_sources(Self) -> Array[SourceExpression]
+pub fn Policy::allows_any_origin(Self) -> Bool
 pub fn Policy::audit(Self) -> Array[Finding]
+pub fn Policy::audit_json_report(Self) -> String
+pub fn Policy::audit_markdown_report(Self) -> String
+pub fn Policy::audit_text_report(Self) -> String
 pub fn Policy::blocking_findings(Self) -> Array[Finding]
 pub fn Policy::contains(Self, StringView) -> Bool
+pub fn Policy::cryptographic_sources(Self) -> Array[SourceExpression]
+pub fn Policy::dangerous_sources(Self) -> Array[SourceExpression]
+pub fn Policy::deprecated_directives(Self) -> Array[Directive]
 pub fn Policy::directive(Self, StringView) -> Directive?
+pub fn Policy::directive_catalog_summary(Self) -> String
+pub fn Policy::directive_coverage(Self) -> DirectiveCoverage
+pub fn Policy::directives_in_category(Self, DirectiveCategory) -> Array[Directive]
 pub fn Policy::directives_named(Self, StringView) -> Array[Directive]
+pub fn Policy::document_directives(Self) -> Array[Directive]
 pub fn Policy::effective_sources(Self, StringView) -> Array[String]?
+pub fn Policy::experimental_directives(Self) -> Array[Directive]
+pub fn Policy::fetch_directives(Self) -> Array[Directive]
+pub fn Policy::finding_remediation_report(Self) -> String
+pub fn Policy::hardening_recommendations(Self) -> Array[HardeningRecommendation]
+pub fn Policy::has_source_kind(Self, SourceExpressionKind) -> Bool
+pub fn Policy::navigation_directives(Self) -> Array[Directive]
+pub fn Policy::network_sources(Self) -> Array[SourceExpression]
+pub fn Policy::recommendation_summary(Self) -> String
+pub fn Policy::report(Self, ReportFlavor) -> String
+pub fn Policy::reporting_directives(Self) -> Array[Directive]
+pub fn Policy::score(Self) -> PolicyScore
+pub fn Policy::severity_counts(Self) -> SeverityCounts
+pub fn Policy::source_counts(Self) -> SourceCounts
+pub fn Policy::source_inventory_report(Self) -> String
+pub fn Policy::source_kind_count(Self, SourceExpressionKind) -> Int
 pub fn Policy::to_header(Self) -> String
+pub fn Policy::unknown_directives(Self) -> Array[Directive]
+pub fn Policy::uses_nonce_or_hash(Self) -> Bool
+pub fn Policy::uses_plain_http(Self) -> Bool
 
 pub(all) struct PolicyDiff {
   added : Array[Directive]
   removed : Array[Directive]
   changed : Array[DirectiveChange]
 } derive(Eq, @debug.Debug)
+pub fn PolicyDiff::change_summary(Self) -> String
+pub fn PolicyDiff::has_breaking_change(Self) -> Bool
+pub fn PolicyDiff::markdown_report(Self) -> String
+pub fn PolicyDiff::text_report(Self) -> String
+
+pub(all) enum PolicyGrade {
+  GradeExcellent
+  GradeGood
+  GradeFair
+  GradeWeak
+  GradeDangerous
+} derive(Eq, @debug.Debug)
+pub fn PolicyGrade::label(Self) -> String
+pub fn PolicyGrade::name(Self) -> String
+
+pub(all) struct PolicyScore {
+  raw_score : Int
+  final_score : Int
+  penalty : Int
+  bonus : Int
+  grade : PolicyGrade
+  findings : SeverityCounts
+  directives : DirectiveCoverage
+  sources : SourceCounts
+} derive(Eq, @debug.Debug)
+pub fn PolicyScore::is_blocked(Self) -> Bool
+pub fn PolicyScore::is_passing(Self) -> Bool
+pub fn PolicyScore::json_report(Self) -> String
+pub fn PolicyScore::markdown_report(Self) -> String
+pub fn PolicyScore::summary(Self) -> String
+pub fn PolicyScore::text_lines(Self) -> Array[String]
+pub fn PolicyScore::text_report(Self) -> String
+
+pub(all) struct PolicyTemplate {
+  name : String
+  title : String
+  use_case : String
+  header : String
+  notes : String
+} derive(Eq, @debug.Debug)
+pub fn PolicyTemplate::audit_text_report(Self) -> String
+pub fn PolicyTemplate::parse(Self) -> Result[Policy, ParseError]
+pub fn PolicyTemplate::score(Self) -> PolicyScore?
+pub fn PolicyTemplate::summary(Self) -> String
+
+pub(all) enum RecommendationPriority {
+  PriorityInfo
+  PriorityLow
+  PriorityMedium
+  PriorityHigh
+  PriorityCritical
+} derive(Eq, @debug.Debug)
+pub fn RecommendationPriority::name(Self) -> String
+pub fn RecommendationPriority::weight(Self) -> Int
+
+pub(all) enum ReportFlavor {
+  ReportText
+  ReportMarkdown
+  ReportJson
+} derive(Eq, @debug.Debug)
+pub fn ReportFlavor::name(Self) -> String
 
 pub(all) enum Severity {
   Info
   Warning
   High
 } derive(Eq, @debug.Debug)
+pub fn Severity::label(Self) -> String
+
+pub(all) struct SeverityCounts {
+  info : Int
+  warning : Int
+  high : Int
+  total : Int
+} derive(Eq, @debug.Debug)
+pub fn SeverityCounts::blocking(Self) -> Int
+pub fn SeverityCounts::nonblocking(Self) -> Int
+pub fn SeverityCounts::summary(Self) -> String
+
+pub(all) struct SourceCounts {
+  total : Int
+  dangerous : Int
+  network : Int
+  cryptographic : Int
+  plain_http : Int
+  any_origin : Int
+  data_like : Int
+  wildcard_host : Int
+} derive(Eq, @debug.Debug)
+pub fn SourceCounts::has_severe_source_risk(Self) -> Bool
+pub fn SourceCounts::summary(Self) -> String
+
+pub(all) struct SourceExpression {
+  raw : String
+  normalized : String
+  kind : SourceExpressionKind
+  trust : SourceTrust
+  scheme : String?
+  host : String?
+  port : String?
+  path : String?
+  description : String
+} derive(Eq, @debug.Debug)
+pub fn SourceExpression::allows_any_origin(Self) -> Bool
+pub fn SourceExpression::allows_data_like_url(Self) -> Bool
+pub fn SourceExpression::detail(Self) -> String
+pub fn SourceExpression::has_port(Self) -> Bool
+pub fn SourceExpression::has_scheme(Self) -> Bool
+pub fn SourceExpression::is_cryptographic(Self) -> Bool
+pub fn SourceExpression::is_dangerous(Self) -> Bool
+pub fn SourceExpression::is_dynamic(Self) -> Bool
+pub fn SourceExpression::is_empty(Self) -> Bool
+pub fn SourceExpression::is_host_with_path(Self) -> Bool
+pub fn SourceExpression::is_keyword(Self) -> Bool
+pub fn SourceExpression::is_local_like(Self) -> Bool
+pub fn SourceExpression::is_network_source(Self) -> Bool
+pub fn SourceExpression::is_wildcard_host(Self) -> Bool
+pub fn SourceExpression::json_line(Self) -> String
+pub fn SourceExpression::summary(Self) -> String
+pub fn SourceExpression::uses_plain_http(Self) -> Bool
+
+pub(all) enum SourceExpressionKind {
+  SourceEmpty
+  SourceNone
+  SourceSelf
+  SourceUnsafeInline
+  SourceUnsafeEval
+  SourceWasmUnsafeEval
+  SourceStrictDynamic
+  SourceUnsafeHashes
+  SourceReportSample
+  SourceNonce
+  SourceSha256
+  SourceSha384
+  SourceSha512
+  SourceScheme
+  SourceHost
+  SourceWildcard
+  SourceData
+  SourceBlob
+  SourceFilesystem
+  SourceMediastream
+  SourceHttpsScheme
+  SourceHttpScheme
+  SourceUpgradeKeyword
+  SourceUnknownKeyword
+  SourceUnknown
+} derive(Eq, @debug.Debug)
+pub fn SourceExpressionKind::name(Self) -> String
+
+pub(all) enum SourceTrust {
+  TrustBlocksAll
+  TrustSameOrigin
+  TrustCryptographic
+  TrustExplicitOrigin
+  TrustTransportScheme
+  TrustDynamic
+  TrustDangerous
+  TrustUnknown
+} derive(Eq, @debug.Debug)
+pub fn SourceTrust::name(Self) -> String
 
 // Type aliases
 
