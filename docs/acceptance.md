@@ -22,6 +22,12 @@
 - Third-party notice confirms no vendored source code or source-unknown assets.
 - Effective non-comment MoonBit source scale is above 4k lines: 4020 non-comment MoonBit lines and 4359 non-empty MoonBit lines.
 
+External acceptance actions that local commands cannot replace:
+
+- Push the latest local `main` branch to the public GitHub repository using the `ZYK-ai-nb` account.
+- Run `moon login`, `moon publish --dry-run`, and `moon publish` with the package maintainer's own MoonBit/Mooncakes account.
+- Verify the GitHub default branch, passing Actions run, and `ZYK-ai-nb/cspkit` page on mooncakes.io.
+
 Final local verification commands:
 
 ```bash

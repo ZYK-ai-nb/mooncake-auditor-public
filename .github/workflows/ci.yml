@@ -5,6 +5,9 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   moonbit:
     runs-on: ubuntu-latest
@@ -20,6 +23,12 @@ jobs:
 
       - name: Show toolchain
         run: moon version --all
+
+      - name: Format check
+        run: moon fmt --check
+
+      - name: Package metadata
+        run: moon info
 
       - name: Check
         run: moon check

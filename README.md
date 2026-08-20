@@ -116,9 +116,13 @@ templates=23 valid=23 clean=21 risky=2
 ## 测试与验收命令
 
 ```bash
+moon fmt --check
+moon info
 moon check
+moon check --deny-warn
 moon build
 moon test
+moon test --deny-warn
 moon run cmd/main
 moon login
 moon publish --dry-run
@@ -143,6 +147,7 @@ moon publish --dry-run
 - 当前版本：`0.1.0`
 - 仓库地址：`https://github.com/ZYK-ai-nb/mooncake-auditor-public.git`
 - 发布流程：`moon login` 后执行 `moon publish --dry-run`，确认通过后执行 `moon publish`。
+- `moon.mod` 只表示发布元数据已准备好；GitHub 公开同步和 mooncakes.io 发布状态应以对应远端页面为准。
 
 ## 维护边界
 
@@ -151,3 +156,8 @@ CSPKit 的长期边界是 CSP 策略文本解析、审计、fallback 计算和�
 ## 开源许可证与第三方说明
 
 本项目采用 Apache-2.0 许可证。核心代码为 MoonBit 原生实现，不移植第三方源码，不包含图片、音频、字体或来源不明测试数据。
+
+## 贡献与安全
+
+- 贡献流程见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+- 安全问题处理方式见 [SECURITY.md](SECURITY.md)。

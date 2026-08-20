@@ -4,7 +4,7 @@
 
 ## 总体判断
 
-项目已具备较完整的本地验收基础：MoonBit 工程可构建、测试可运行、示例可执行、README 和申报材料完整、CI 已配置、许可证清晰、开发记录可追踪，且 MoonBit 非注释源码超过 4k 行。
+项目已具备较完整的本地验收基础：MoonBit 工程可构建、测试可运行、示例可执行、README 和申报材料完整、CI 已配置、许可证清晰、开发记录可追踪，且 MoonBit 非注释源码超过 4k 行。本报告按 8 月黑客松规则整理，不能替代远端仓库和 mooncakes.io 的实际状态核验。
 
 仍需登录后完成的事项：
 
@@ -19,11 +19,14 @@
 | MoonBit 项目配置 | 通过，根目录包含 `moon.mod` 和 `moon.pkg` |
 | 包名 | `ZYK-ai-nb/cspkit` |
 | 远端仓库 | `https://github.com/ZYK-ai-nb/mooncake-auditor-public.git` |
-| Git 提交数 | 9 次本地提交 |
+| Git 提交数 | 10 次本地提交，均为有效功能、测试或工程文档变更 |
 | 当前分支 | `main` |
-| 本地相对远端 | 本地领先远端 2 次提交 |
+| 本地相对远端 | 本地领先 `origin/main` 3 次提交，最新提交尚未推送 |
+| MoonBit 工具链 | `moon 0.1.20260803`，`moonc 0.10.6` |
 | MoonBit 非空源码 | 4359 行 |
 | MoonBit 非注释代码 | 4020 行 |
+| 格式检查 | `moon fmt --check` 通过 |
+| 包元数据检查 | `moon info` 通过 |
 | 普通检查 | `moon check` 通过 |
 | 无警告检查 | `moon check --deny-warn` 通过 |
 | 构建 | `moon build` 通过 |
@@ -31,6 +34,8 @@
 | 无警告测试 | `moon test --deny-warn` 通过，37/37 |
 | 示例运行 | `moon run cmd/main` 正常 |
 | 敏感信息扫描 | 未发现其他人信息、手机号、QQ 邮箱或旧项目标识 |
+
+本机环境提示：当前 `moonc` 为 0.10.6，低于建议的 0.10.7；建议提交前在实际验收环境使用最新 MoonBit 工具链。尝试全目标测试时，`wasm` 和 `wasm-gc` 均通过，JavaScript 目标因本机未安装 `node.exe` 无法启动；这不影响仓库当前 `preferred_target = "wasm"` 的默认检查，CI 的 Ubuntu 环境会执行项目配置的默认检查。
 
 ## 示例输出
 
@@ -81,6 +86,15 @@ templates=23 valid=23 clean=21 risky=2
 - 向报名问卷提交最终 GitHub 链接；
 - `moon login` 后执行 `moon publish`。
 
+## 当前硬门槛
+
+本地检查已通过，但以下事项必须在账号正确后完成，不能由本地文件代替：
+
+- GitHub Desktop 切换到 `ZYK-ai-nb` 后点击 `Push origin`，使默认分支包含最新 10 次提交；
+- GitHub Actions 远端运行成功，并确认默认分支显示最新代码；
+- 使用项目维护者自己的 MoonBit/Mooncakes 账号执行 `moon login`、`moon publish --dry-run` 和 `moon publish`；
+- 在 mooncakes.io 上确认 `ZYK-ai-nb/cspkit` 的公开页面和 `0.1.0` 版本。
+
 ## 账号安全提醒
 
-不要用其他人的 GitHub Desktop 账号推送本仓库。推送账号、仓库 owner、提交作者和参赛者最好保持一致，均为 `ZYK-ai-nb`，这样评审看到的贡献关系最清楚。
+不要用其他人的 GitHub Desktop 账号推送本仓库。推送账号、仓库 owner、提交作者和参赛者最好保持一致，均为 `ZYK-ai-nb`，这样评审看到的贡献关系最清楚。当前本地提交未被修改，推送前无需重新登录其他账号。
