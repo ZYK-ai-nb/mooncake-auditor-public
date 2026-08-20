@@ -19,9 +19,9 @@
 | MoonBit 项目配置 | 通过，根目录包含 `moon.mod` 和 `moon.pkg` |
 | 包名 | `ZYK-ai-nb/cspkit` |
 | 远端仓库 | `https://github.com/ZYK-ai-nb/mooncake-auditor-public.git` |
-| Git 提交数 | 10 次本地提交，均为有效功能、测试或工程文档变更 |
+| Git 提交数 | 超过 10 次本地提交，均为有效功能、测试或工程文档变更 |
 | 当前分支 | `main` |
-| 本地相对远端 | 本地领先 `origin/main` 3 次提交，最新提交尚未推送 |
+| 本地相对远端 | 本地领先 `origin/main`，新增提交尚未推送 |
 | MoonBit 工具链 | `moon 0.1.20260803`，`moonc 0.10.6` |
 | MoonBit 非空源码 | 4359 行 |
 | MoonBit 非注释代码 | 4020 行 |
@@ -90,7 +90,7 @@ templates=23 valid=23 clean=21 risky=2
 
 本地检查已通过，但以下事项必须在账号正确后完成，不能由本地文件代替：
 
-- GitHub Desktop 切换到 `ZYK-ai-nb` 后点击 `Push origin`，使默认分支包含最新 10 次提交；
+- GitHub Desktop 切换到 `ZYK-ai-nb` 后点击 `Push origin`，使默认分支包含全部本地提交；
 - GitHub Actions 远端运行成功，并确认默认分支显示最新代码；
 - 使用项目维护者自己的 MoonBit/Mooncakes 账号执行 `moon login`、`moon publish --dry-run` 和 `moon publish`；
 - 在 mooncakes.io 上确认 `ZYK-ai-nb/cspkit` 的公开页面和 `0.1.0` 版本。
