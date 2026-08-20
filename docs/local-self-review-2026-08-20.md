@@ -1,16 +1,16 @@
 # 2026-08-20 本地验收自查报告
 
-本报告记录无需登录 GitHub Desktop 即可完成的本地自查结果。自查对象为 `mooncake-auditor-public`，项目包名为 `ZYK-ai-nb/cspkit`。
+本报告记录 2026-08-20 对 `mooncake-auditor-public` 的最终验收自查结果，项目包名为 `ZYK-ai-nb/cspkit`。本地检查、GitHub 同步、远端 CI 和 Mooncakes 发布均已复核。
 
 ## 总体判断
 
-项目已具备较完整的本地验收基础：MoonBit 工程可构建、测试可运行、示例可执行、README 和申报材料完整、CI 已配置、许可证清晰、开发记录可追踪，且 MoonBit 非注释源码超过 4k 行。本报告按 8 月黑客松规则整理，不能替代远端仓库和 mooncakes.io 的实际状态核验。
+项目已具备完整的验收基础：MoonBit 工程可构建、测试可运行、示例可执行、README 和申报材料完整、CI 已配置且远端通过、许可证清晰、开发记录可追踪，MoonBit 非注释源码超过 4k 行，包已发布到 mooncakes.io。本报告按 8 月黑客松规则整理，官方最终判断仍以验收人员和提交材料为准。
 
-仍需登录后完成的事项：
+已完成的外部事项：
 
-- 使用 `ZYK-ai-nb` 的 GitHub 账号将本地提交推送到 GitHub；
-- 使用 MoonBit/Mooncakes 账号执行 `moon login` 和 `moon publish`；
-- 发布成功后确认 mooncakes.io 页面可以访问 `ZYK-ai-nb/cspkit`。
+- GitHub Desktop 使用 `ZYK-ai-nb` 将 `main` 推送到公开仓库；
+- GitHub Actions 对最终提交 `5c93f82` 执行成功；
+- MoonBit 账号 `ZYK-ai-nb` 执行 `moon publish`，服务器返回 `200 OK`，包版本为 `0.1.0`。
 
 ## 本地检查结果
 
@@ -21,7 +21,7 @@
 | 远端仓库 | `https://github.com/ZYK-ai-nb/mooncake-auditor-public.git` |
 | Git 提交数 | 超过 10 次本地提交，均为有效功能、测试或工程文档变更 |
 | 当前分支 | `main` |
-| 本地相对远端 | 本地领先 `origin/main`，新增提交尚未推送 |
+| 本地相对远端 | 与 `origin/main` 完全同步，领先 0 次 |
 | MoonBit 工具链 | `moon 0.1.20260803`，`moonc 0.10.6` |
 | MoonBit 非空源码 | 4390 行 |
 | MoonBit 非注释代码 | 4048 行 |
@@ -60,7 +60,7 @@ templates=23 valid=23 clean=21 risky=2
 - 审计规则目录；
 - 安全评分；
 - 加固建议；
-- 文本、Markdown、JSON 风格报告；
+- 文本、Markdown、可转义 JSON 报告；
 - 策略 diff；
 - 23 个内置策略模板；
 - 38 个可运行测试。
@@ -75,25 +75,9 @@ templates=23 valid=23 clean=21 risky=2
 - 生成源码压缩包和 Git bundle 备份；
 - 准备申报书、测试记录、开发记录、发布记录和验收报告。
 
-## 需要登录后完成的事项
+## 最终提交提醒
 
-这些事项会影响远端账号显示或发布身份，应等 GitHub Desktop 切回 `ZYK-ai-nb` 后再做：
-
-- `Push origin`；
-- 创建 GitHub Release；
-- 修改 GitHub 仓库 About、Topics、Description；
-- 等待 GitHub Actions 在远端跑完；
-- 向报名问卷提交最终 GitHub 链接；
-- `moon login` 后执行 `moon publish`。
-
-## 当前硬门槛
-
-本地检查已通过，但以下事项必须在账号正确后完成，不能由本地文件代替：
-
-- GitHub Desktop 切换到 `ZYK-ai-nb` 后点击 `Push origin`，使默认分支包含全部本地提交；
-- GitHub Actions 远端运行成功，并确认默认分支显示最新代码；
-- 使用项目维护者自己的 MoonBit/Mooncakes 账号执行 `moon login`、`moon publish --dry-run` 和 `moon publish`；
-- 在 mooncakes.io 上确认 `ZYK-ai-nb/cspkit` 的公开页面和 `0.1.0` 版本。
+代码验收所需的 GitHub 同步、远端 CI 和 Mooncakes 发布已经完成。提交时只需填写官方表单要求的公开 GitHub 仓库链接、Mooncakes 包名和申报材料；GitHub Release、About、Topics 属于可选展示项，不是本地代码阻塞。
 
 ## 账号安全提醒
 

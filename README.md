@@ -98,7 +98,7 @@ templates=23 valid=23 clean=21 risky=2
 - 对 fetch directives 提供 `default-src` fallback。
 - 比较两份策略的 added、removed、changed。
 - 按 Finding、source、directive coverage 计算策略分数。
-- 输出文本、Markdown 和 JSON 风格报告。
+- 输出文本、Markdown 和可转义的 JSON 报告。
 - 提供 20 个以上可解析策略模板和规则目录。
 
 ## 工程规模
@@ -147,7 +147,7 @@ moon publish --dry-run
 - 当前版本：`0.1.0`
 - 仓库地址：`https://github.com/ZYK-ai-nb/mooncake-auditor-public.git`
 - 发布流程：`moon login` 后执行 `moon publish --dry-run`，确认通过后执行 `moon publish`。
-- `moon.mod` 只表示发布元数据已准备好；GitHub 公开同步和 mooncakes.io 发布状态应以对应远端页面为准。
+- 发布状态：`0.1.0` 已完成 `moon publish`，服务器返回 `200 OK`；GitHub `main` 分支已同步，远端 Actions 已通过。
 
 ## 维护边界
 
