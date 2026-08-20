@@ -20,7 +20,7 @@
 - GitHub Actions CI runs check, build, test, and example smoke test.
 - `moon.mod` contains Mooncakes metadata.
 - Third-party notice confirms no vendored source code or source-unknown assets.
-- Effective non-comment MoonBit source scale is above 4k lines: 4020 non-comment MoonBit lines and 4359 non-empty MoonBit lines.
+- Effective non-comment MoonBit source scale is above 4k lines: 4048 non-comment MoonBit lines and 4390 non-empty MoonBit lines.
 
 External acceptance actions that local commands cannot replace:
 
@@ -31,9 +31,13 @@ External acceptance actions that local commands cannot replace:
 Final local verification commands:
 
 ```bash
+moon fmt --check
+moon info
 moon check
+moon check --deny-warn
 moon build
 moon test
+moon test --deny-warn
 moon run cmd/main
 moon login
 moon publish --dry-run

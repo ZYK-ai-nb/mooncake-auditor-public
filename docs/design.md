@@ -42,7 +42,7 @@ The first version focuses on high-signal checks:
 
 The score model combines audit findings, directive coverage, source expression risk, and hardening bonuses. It is intentionally explainable: each score includes the raw score, final clamped score, grade, penalty, bonus, severity counts, directive coverage, and source counts.
 
-Reports can be generated as plain text, Markdown, or JSON-style strings so the library can be used in examples, CI logs, documentation generation, or later CLI wrappers.
+Reports can be generated as plain text, Markdown, or escaped JSON strings so the library can be used in examples, CI logs, documentation generation, or later CLI wrappers.
 
 ## Templates and Rule Catalog
 

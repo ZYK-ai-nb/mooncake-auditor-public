@@ -23,15 +23,15 @@
 | 当前分支 | `main` |
 | 本地相对远端 | 本地领先 `origin/main`，新增提交尚未推送 |
 | MoonBit 工具链 | `moon 0.1.20260803`，`moonc 0.10.6` |
-| MoonBit 非空源码 | 4359 行 |
-| MoonBit 非注释代码 | 4020 行 |
+| MoonBit 非空源码 | 4390 行 |
+| MoonBit 非注释代码 | 4048 行 |
 | 格式检查 | `moon fmt --check` 通过 |
 | 包元数据检查 | `moon info` 通过 |
 | 普通检查 | `moon check` 通过 |
 | 无警告检查 | `moon check --deny-warn` 通过 |
 | 构建 | `moon build` 通过 |
-| 普通测试 | `moon test` 通过，37/37 |
-| 无警告测试 | `moon test --deny-warn` 通过，37/37 |
+| 普通测试 | `moon test` 通过，38/38 |
+| 无警告测试 | `moon test --deny-warn` 通过，38/38 |
 | 示例运行 | `moon run cmd/main` 正常 |
 | 敏感信息扫描 | 未发现其他人信息、手机号、QQ 邮箱或旧项目标识 |
 
@@ -63,7 +63,7 @@ templates=23 valid=23 clean=21 risky=2
 - 文本、Markdown、JSON 风格报告；
 - 策略 diff；
 - 23 个内置策略模板；
-- 37 个可运行测试。
+- 38 个可运行测试。
 
 ## 不需要登录 GitHub Desktop 也能完成的事项
 

@@ -12,22 +12,28 @@
 执行命令：
 
 ```bash
+moon fmt --check
+moon info
 moon check
+moon check --deny-warn
 moon build
 moon test
+moon test --deny-warn
 moon run cmd/main
 ```
 
 结果：
 
+- `moon fmt --check`：通过
+- `moon info`：通过
 - `moon check`：通过
 - `moon check --deny-warn`：通过
 - `moon build`：通过
-- `moon test`：37 个测试全部通过
-- `moon test --deny-warn`：37 个测试全部通过
+- `moon test`：38 个测试全部通过
+- `moon test --deny-warn`：38 个测试全部通过
 - `moon run cmd/main`：示例正常运行
-- MoonBit 非空源码：4359 行
-- MoonBit 非注释代码：4020 行
+- MoonBit 非空源码：4390 行
+- MoonBit 非注释代码：4048 行
 
 示例输出：
 

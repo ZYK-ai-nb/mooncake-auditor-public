@@ -33,6 +33,29 @@ pub fn Finding::directive_label(self : Finding) -> String {
 }
 
 ///|
+/// Escape string content for the JSON reports emitted by CSPKit.
+fn json_escape(input : String) -> String {
+  let out = StringBuilder(size_hint=input.length())
+  for c in input {
+    let code = c.to_int()
+    if code == 34 {
+      out.write_string("\\\"")
+    } else if code == 92 {
+      out.write_string("\\\\")
+    } else if code == 10 {
+      out.write_string("\\n")
+    } else if code == 13 {
+      out.write_string("\\r")
+    } else if code == 9 {
+      out.write_string("\\t")
+    } else {
+      out.write_char(c)
+    }
+  }
+  out.to_string()
+}
+
+///|
 pub fn Finding::text_line(self : Finding) -> String {
   self.severity.label() +
   " " +
@@ -60,27 +83,27 @@ pub fn Finding::json_line(self : Finding) -> String {
   "{\"severity\":\"" +
   self.severity.label() +
   "\",\"code\":\"" +
-  self.code +
+  json_escape(self.code) +
   "\",\"directive\":\"" +
-  self.directive_label() +
+  json_escape(self.directive_label()) +
   "\",\"message\":\"" +
-  self.message +
+  json_escape(self.message) +
   "\"}"
 }
 
 ///|
 pub fn Directive::json_line(self : Directive) -> String {
   "{\"name\":\"" +
-  self.name +
+  json_escape(self.name) +
   "\",\"values\":\"" +
-  self.values.join(" ") +
+  json_escape(self.values.join(" ")) +
   "\",\"order\":\{self.order}}"
 }
 
 ///|
 pub fn SourceExpression::json_line(self : SourceExpression) -> String {
   "{\"raw\":\"" +
-  self.raw +
+  json_escape(self.raw) +
   "\",\"kind\":\"" +
   self.kind.name() +
   "\",\"trust\":\"" +
@@ -156,11 +179,11 @@ pub fn HardeningRecommendation::json_line(
   "{\"priority\":\"" +
   self.priority.name() +
   "\",\"code\":\"" +
-  self.code +
+  json_escape(self.code) +
   "\",\"directive\":\"" +
-  directive +
+  json_escape(directive) +
   "\",\"summary\":\"" +
-  self.summary +
+  json_escape(self.summary) +
   "\"}"
 }
 

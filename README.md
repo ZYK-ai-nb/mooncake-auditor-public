@@ -85,7 +85,7 @@ templates=23 valid=23 clean=21 risky=2
 - `directive_spec` / `known_directive_specs`：提供 CSP 指令目录、分类和 fallback 元数据。
 - `Policy::score`：输出策略评分、等级、扣分项和加分项。
 - `Policy::hardening_recommendations`：生成可机器读取的加固建议。
-- `Policy::audit_text_report` / `audit_markdown_report` / `audit_json_report`：生成多格式审计报告。
+- `Policy::audit_text_report` / `audit_markdown_report` / `audit_json_report`：生成文本、Markdown 和可转义的 JSON 审计报告。
 - `all_policy_templates`：提供静态站点、SPA、WASM、管理后台、支付页、上传页等策略模板。
 - `audit_rule_catalog_report`：提供审计规则目录和修复说明。
 
@@ -103,7 +103,7 @@ templates=23 valid=23 clean=21 risky=2
 
 ## 工程规模
 
-当前 MoonBit 源码非空行数为 4359 行，其中去掉 `///` 和 `//` 注释后的非注释代码为 4020 行。核心代码覆盖解析、审计、source 分类、指令目录、评分、报告、模板和规则目录，不使用空函数或无意义代码堆叠。
+当前 MoonBit 源码非空行数为 4390 行，其中去掉 `///` 和 `//` 注释后的非注释代码为 4048 行。核心代码覆盖解析、审计、source 分类、指令目录、评分、报告、模板和规则目录，不使用空函数或无意义代码堆叠。
 
 ## 暂不支持范围
 

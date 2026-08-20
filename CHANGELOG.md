@@ -9,4 +9,5 @@
 - Added MoonBit tests, runnable example, README, design notes, research notes, and CI.
 - Added testing record, development record, release checklist, and GitHub issue/PR templates.
 - Expanded the library with source classification, directive catalog, policy scoring, hardening recommendations, report generation, reusable policy templates, audit rule metadata, and feature tests.
+- Escaped quoted and control characters in JSON report fields and added a regression test for quoted source values.
 - Added a local final-acceptance self-review report for offline verification before GitHub and Mooncakes publishing.

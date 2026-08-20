@@ -20,7 +20,7 @@
 - audit rule catalog
 - policy scoring
 - hardening recommendations
-- text, Markdown, and JSON-style reports
+- text, Markdown, and escaped JSON reports
 - built-in policy templates
 - 可运行示例
 - 单元测试
@@ -30,7 +30,7 @@
 - 调研记录
 - 验收清单
 - 测试记录
-- 非注释 MoonBit 源码 4020 行
+- 非注释 MoonBit 源码 4048 行
 
 发布前检查命令：
 

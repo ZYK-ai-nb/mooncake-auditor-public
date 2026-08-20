@@ -189,6 +189,16 @@ test "json report contains directives and findings" {
 }
 
 ///|
+test "json report escapes quoted source values" {
+  let policy = @cspkit.parse_policy("script-src \"quoted-source\"").unwrap()
+  let directive = policy.directive("script-src").unwrap()
+  assert_true(
+    directive.json_line() ==
+    "{\"name\":\"script-src\",\"values\":\"\\\"quoted-source\\\"\",\"order\":0}",
+  )
+}
+
+///|
 test "diff reports summarize changes" {
   let before = @cspkit.parse_policy(
     "default-src 'self'; script-src 'self'; object-src 'none'",
